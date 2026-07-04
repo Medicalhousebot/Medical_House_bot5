@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>جزوه فارماکولوژی ۲ - جلسه ۵ (گوارش)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap');
+
+    :root {
+      --primary:    #1a237e;
+      --secondary:  #283593;
+      --accent1:    #0277bd;
+      --accent2:    #00838f;
+      --accent3:    #6a1b9a;
+      --accent4:    #ad1457;
+      --accent5:    #e65100;
+      --bg:         #f0f4ff;
+      --card:       #ffffff;
+      --text:       #1a1a2e;
+      --muted:      #546e7a;
+      --border:     #c5cae9;
+      --green:      #1b5e20;
+      --greenlight: #e8f5e9;
+      --redlight:   #ffebee;
+      --red:        #b71c1c;
+      --yellowlight:#fff8e1;
+      --yellow:     #f57f17;
+      --bluelight:  #e3f2fd;
+      --blue:       #0d47a1;
+      --purplelight:#f3e5f5;
+      --purple:     #4a148c;
+      --teallight:  #e0f7fa;
+      --teal:       #006064;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    /* ===== COVER ===== */
+    .cover {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 40%, #0277bd 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 30px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 250px; height: 250px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .cover .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+    .cover h1 {
+      font-size: 2.4em;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .cover h2 {
+      font-size: 1.3em;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+    .cover .meta {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .cover .meta-item {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+    .cover .meta-item span { display: block; font-weight: 700; font-size: 15px; margin-top: 3px; }
+
+    /* ===== TOC ===== */
+    .toc {
+      background: white;
+      margin: 30px auto;
+      max-width: 900px;
+      border-radius: 16px;
+      padding: 30px 35px;
+      box-shadow: 0 4px 20px rgba(26,35,126,0.08);
+      border-right: 5px solid var(--primary);
+    }
+    .toc h3 {
+      font-size: 1.2em;
+      color: var(--primary);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toc ol {
+      padding-right: 20px;
+    }
+    .toc ol li {
+      padding: 5px 0;
+      color: var(--accent1);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .toc ol li:hover { color: var(--primary); }
+
+    /* ===== MAIN WRAPPER ===== */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 100px; /* فضای بیشتر در پایین برای هندل کردن نوار ابزار */
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      border-radius: 14px;
+      padding: 18px 25px;
+      margin: 40px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-size: 1.25em;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .section-header .icon {
+      font-size: 1.5em;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sh-blue   { background: linear-gradient(135deg, #1565c0, #0288d1); }
+    .sh-purple { background: linear-gradient(135deg, #6a1b9a, #ab47bc); }
+    .sh-teal   { background: linear-gradient(135deg, #00695c, #26a69a); }
+    .sh-red    { background: linear-gradient(135deg, #b71c1c, #ef5350); }
+    .sh-orange { background: linear-gradient(135deg, #e65100, #ff7043); }
+    .sh-green  { background: linear-gradient(135deg, #1b5e20, #43a047); }
+    .sh-indigo { background: linear-gradient(135deg, #283593, #5c6bc0); }
+    .sh-pink   { background: linear-gradient(135deg, #880e4f, #e91e63); }
+    .sh-brown  { background: linear-gradient(135deg, #4e342e, #8d6e63); }
+    .sh-cyan   { background: linear-gradient(135deg, #006064, #00acc1); }
+
+    /* ===== SUBSECTION ===== */
+    .subsection {
+      background: white;
+      border-radius: 12px;
+      padding: 22px 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-top: 3px solid transparent;
+    }
+    .sub-blue   { border-top-color: #1565c0; }
+    .sub-purple { border-top-color: #6a1b9a; }
+    .sub-teal   { border-top-color: #00695c; }
+    .sub-red    { border-top-color: #b71c1c; }
+    .sub-orange { border-top-color: #e65100; }
+    .sub-green  { border-top-color: #1b5e20; }
+    .sub-indigo { border-top-color: #283593; }
+    .sub-pink   { border-top-color: #880e4f; }
+    .sub-brown  { border-top-color: #4e342e; }
+    .sub-cyan   { border-top-color: #006064; }
+
+    .subsection h4 {
+      font-size: 1.05em;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--border);
+      color: var(--secondary);
+    }
+
+    /* ===== INFO BOX ===== */
+    .infobox {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .infobox .ib-icon { font-size: 1.3em; flex-shrink: 0; margin-top: 1px; }
+    .ib-blue   { background: var(--bluelight);   border-right: 4px solid #1565c0; color: #0d1b5e; }
+    .ib-green  { background: var(--greenlight);  border-right: 4px solid #2e7d32; color: #1b3a1f; }
+    .ib-red    { background: var(--redlight);    border-right: 4px solid #c62828; color: #5c0000; }
+    .ib-yellow { background: var(--yellowlight); border-right: 4px solid #f9a825; color: #4a2c00; }
+    .ib-purple { background: var(--purplelight); border-right: 4px solid #6a1b9a; color: #2d0048; }
+    .ib-teal   { background: var(--teallight);   border-right: 4px solid #006064; color: #003033; }
+
+    /* ===== LIST STYLES WITH MOBILE/SAFARI FIX ===== */
+    .list-styled {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+    .list-styled li {
+      padding: 5px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      border-bottom: 1px dotted #e8eaf6;
+    }
+    .list-styled li:last-child { border-bottom: none; }
+    .list-styled li::before {
+      content: '◈';
+      color: var(--accent1);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .list-styled.green li::before  { color: #2e7d32; }
+    .list-styled.red li::before    { color: #c62828; }
+    .list-styled.purple li::before { color: #6a1b9a; }
+    .list-styled.teal li::before   { color: #006064; }
+    .list-styled.orange li::before { color: #e65100; }
+    
+    /* رفع باگ تراز خطوط در پلتفرم‌های موبایل و Safari */
+    .li-content {
+      flex: 1;
+      display: inline;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    /* ===== TAGS / PILLS ===== */
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 2px;
+    }
+    .tag-blue   { background: #e3f2fd; color: #0d47a1; }
+    .tag-red    { background: #ffebee; color: #b71c1c; }
+    .tag-green  { background: #e8f5e9; color: #1b5e20; }
+    .tag-purple { background: #f3e5f5; color: #4a148c; }
+    .tag-orange { background: #fff3e0; color: #e65100; }
+    .tag-teal   { background: #e0f7fa; color: #006064; }
+    .tag-yellow { background: #fff8e1; color: #f57f17; }
+    .tag-pink   { background: #fce4ec; color: #880e4f; }
+
+    /* ===== TABLE ===== */
+    .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table thead tr {
+      background: var(--primary);
+      color: white;
+    }
+    table thead th {
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+    table tbody tr:nth-child(even) { background: #f5f7ff; }
+    table tbody tr:hover { background: #e8eaf6; }
+    table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e0e4f8;
+      vertical-align: top;
+    }
+    table tbody tr:last-child td { border-bottom: none; }
+
+    /* ===== HIGHLIGHT BADGE ===== */
+    .hbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #fff176, #ffee58);
+      color: #4a2c00;
+      border: 1px solid #f9a825;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ===== GRID 2-COL ===== */
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 14px 0;
+    }
+    @media(max-width:640px){ .grid2 { grid-template-columns: 1fr; } }
+
+    /* ===== MINI CARD ===== */
+    .mini-card {
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .mc-blue   { background: #e8eaf6; border-right: 3px solid #3949ab; }
+    .mc-green  { background: #e8f5e9; border-right: 3px solid #388e3c; }
+    .mc-red    { background: #ffebee; border-right: 3px solid #e53935; }
+    .mc-purple { background: #f3e5f5; border-right: 3px solid #8e24aa; }
+    .mc-orange { background: #fff3e0; border-right: 3px solid #f4511e; }
+    .mc-teal   { background: #e0f7fa; border-right: 3px solid #00838f; }
+    .mini-card h5 { font-weight: 700; margin-bottom: 8px; font-size: 14px; }
+
+    /* ===== KEY-VALUE ROW (SAFARI INLINE FIX) ===== */
+    .kv-row {
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px dotted #e0e4f8;
+      line-height: 1.8;
+    }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-key {
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline;
+      margin-left: 6px;
+    }
+    .kv-value {
+      color: var(--text);
+      display: inline;
+    }
+
+    strong.em { color: #b71c1c; }
+    strong.em2 { color: #1565c0; }
+    strong.em3 { color: #2e7d32; }
+    strong.em4 { color: #6a1b9a; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+      margin-top: 60px;
+    }
+
+    /* ===== سیستم تعاملی یادداشت‌های درون‌متنی مینیاتوری ===== */
+    .note-marker {
+      background-color: #ffd54f !important;
+      border: 1px solid #ffb300 !important;
+      color: #000 !important;
+      border-radius: 4px !important;
+      cursor: pointer !important;
+      padding: 1px 4px !important;
+      margin: 0 3px !important;
+      font-size: 11px !important;
+      user-select: none !important;
+      display: inline-block !important;
+      vertical-align: middle !important;
+      font-weight: bold !important;
+      position: relative;
+      animation: notePulse 2s infinite;
+    }
+    @keyframes notePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    /* کدهای CSS خالص جهت سازگاری و نمایش یادداشت در نمایشگر فایل آفلاین iOS */
+    .note-tooltip {
+      display: none;
+      position: absolute;
+      bottom: 125%;
+      right: 0;
+      background: #37474f;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      min-width: 180px;
+      max-width: 250px;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      white-space: normal;
+      line-height: 1.5;
+      font-weight: normal;
+      text-align: right;
+    }
+    .note-marker:hover .note-tooltip, .note-marker:active .note-tooltip {
+      display: block !important;
+    }
+
+    /* ===== ساختار پنجره مودال مدیریت یادداشت‌ها ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(26, 35, 126, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      direction: rtl;
+    }
+    .modal-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      border-top: 5px solid var(--primary);
+    }
+    .modal-card h4 {
+      margin-bottom: 14px;
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .modal-textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      resize: none;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      font-size: 13px;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-danger { background: var(--red); color: white; }
+    .btn-secondary { background: #eceff1; color: #37474f; }
+
+    /* ===== نوار ابزار تعاملی انتهای صفحه ===== */
+    #highlight-panel {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+      border-radius: 50px;
+      padding: 10px 20px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid var(--primary);
+      direction: rtl;
+      width: max-content;
+      max-width: 95%;
+    }
+    #highlight-panel span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .hl-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .hl-btn:hover { transform: scale(1.15); }
+    .hl-btn-yellow { background-color: #fff59d; }
+    .hl-btn-green  { background-color: #c8e6c9; }
+    .hl-btn-blue   { background-color: #bbdefb; }
+    .hl-btn-pink   { background-color: #f8bbd0; }
+    .panel-action-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .panel-action-btn-red { background: var(--red); }
+  </style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div class="cover">
+  <div class="badge">فارماکولوژی2</div>
+  <h1>داروهای ضد تهوع، ضد اسهال و ملین‌ها (درمان یبوست)</h1>
+  <div class="meta">
+    <div class="meta-item">نویسنده: <span>احمدرضا عبداللهی پور</span></div>
+    <div class="meta-item">شماره جلسه: <span>۵</span></div>
+    <div class="meta-item">برای دریافت فایل های بیشتر به بات تلگرامی مراجعه کنید
+                        
+<a href="https://t.me/Medical_house_bot" target="_blank" style="
+    display: inline-block;
+    padding: 5px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: Tahoma, sans-serif;
+    font-weight: bold;">
+    🤖 شروع گفتگو با بات
+</a></div>
+
+  </div>
+</div>
+
+<!-- ===== TOC ===== -->
+<div class="toc">
+  <h3>📋 فهرست مطالب این جلسه</h3>
+  <ol>
+    <li>مقدمه و داروهای ضد تهوع (Antiemetics)</li>
+    <li>پروتکل‌های درمانی تهوع و استفراغ در دوران بارداری</li>
+    <li>داروهای ضد اسهال (Antidiarrheal Drugs) و محلول‌های آب‌رسانی (ORS)</li>
+    <li>داروهای شبه‌افیونی (Opioid-like) ضد اسهال و هشدارهای بالینی</li>
+    <li>سایر درمان‌های ضد اسهال (بیسموت، پروبیوتیک‌ها و درمان کرون)</li>
+    <li>یبوست (Constipation): تعریف، الگوها و داروهای القاکننده</li>
+    <li>اصول سه گانه درمان غیردارویی و ملین‌های حجم‌دهنده (Bulk-forming)</li>
+    <li>نرم‌کننده‌های مدفوع (Stool Softeners) و اشتباهات رایج بالینی</li>
+    <li>ملین‌های اسمزی (Osmotic Laxatives) و کاربرد در انسفالوپاتی کبدی</li>
+    <li>ملین‌های محرک (Stimulant Laxatives)، داروهای نوین و آنتاگونیست‌ها</li>
+  </ol>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
+
+  <!-- ================= SECTION 1: ANTIEMETICS ================= -->
+  <div class="section-header sh-blue">
+    <div class="icon">🤢</div>
+    بخش اول: داروهای ضد تهوع (Antiemetics)
+  </div>
+
+  <div class="subsection sub-blue">
+    <h4>مقدمه و نقش هم‌افزایی کورتیکواستروئیدها</h4>
+    <p>در درمان تهوع و استفراغ‌های شدید، استفاده همزمان از چند کلاس دارویی با مکانیسم‌های مختلف می‌تواند اثربخشی را به شدت افزایش دهد.</p>
+    
+    <div class="infobox ib-teal">
+      <span class="ib-icon">💡</span>
+      <div>
+        <strong>نکته طلایی بالینی:</strong> همراه با سایر داروهای ضد تهوع، داروی کورتیکواستروئیدی <strong class="em2">دگزامتازون (Dexamethasone)</strong> تجویز می‌شود که می‌تواند اثرات ضد استفراغی بسیار بالایی را به صورت هم‌افزا (Synergistic) ایجاد کند.
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection sub-blue">
+    <h4>۱. بنزودیازپین‌ها (Benzodiazepines)</h4>
+    <p>بنزودیازپین‌های مورد استفاده در این رده شامل <strong class="em2">لورازپام (Lorazepam)</strong>، <strong class="em2">دیازپام (Diazepam)</strong> و <strong class="em2">آلپرازولام (Alprazolam)</strong> هستند.</p>
+    
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>نام دارو</th>
+            <th>مکانیسم و اثرات بارز</th>
+            <th>موارد مصرف ترجیحی</th>
+            <th>محدودیت‌های مصرف بالینی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>لورازپام و دیازپام</strong></td>
+            <td>علاوه بر ایجاد خواب‌آلودگی و تسکین (Sedation)، دارای خاصیت ضد استفراغی نیز هستند.</td>
+            <td>معمولاً قبل از شروع شیمی‌درمانی جهت کاهش همزمان اضطراب و تهوع پیش‌بینانه (Anticipatory Nausea) استفاده می‌شوند.</td>
+            <td>به دلیل ایجاد خواب‌آلودگی و سدیشن عمیق، در درمان استفراغ عمومی ناشی از بیماری‌های عفونی کاربرد چندانی ندارند.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection sub-blue">
+    <h4>۲. ویتامین B6 (پیریدوکسین - Pyridoxine)</h4>
+    <p>ویتامین B6 یکی از ارکان اصلی کنترل تهوع در دوران بارداری است و ویژگی‌های فرمولاسیون آن به شرح زیر است:</p>
+    
+    <ul class="list-styled purple">
+      <li><span class="li-content"><strong>اشکال دارویی:</strong> به صورت قرص خوراکی و فرم تزریقی در بازار دارویی موجود است.</span></li>
+      <li><span class="li-content"><strong>کاربرد فرم تزریقی:</strong> فرم تزریقی ویتامین B6 عمدتاً در ویار شدید بارداری (Hyperemesis Gravidarum) کاربرد دارد.</span></li>
+      <li><span class="li-content"><strong>محدودیت مصرف عمومی:</strong> معمولاً در تهوع و استفراغ‌های عمومی (غیر از ویار بارداری) کاربرد و کارایی چندانی ندارد.</span></li>
+      <li><span class="li-content"><strong>رده ایمنی بارداری:</strong> جزو <strong class="em3">گروه A (Category A)</strong> در دسته‌بندی سازمان غذا و دارو است و از <span class="hbadge">safe ترین داروها</span> جهت کنترل استفراغ در دوران بارداری به شمار می‌رود.</span></li>
+    </ul>
+  </div>
+
+  <div class="subsection sub-blue">
+    <h4>۳. اندانسترون (Ondansetron) و متوکلوپرامید (Metoclopramide)</h4>
+    <p>هنگامی که خط اول درمان (ویتامین B6) پاسخگو نباشد، پزشک به سراغ گزینه‌های قوی‌تر می‌رود.</p>
+    
+    <div class="infobox ib-yellow">
+      <span class="ib-icon">⚠️</span>
+      <div>
+        <strong>رده ایمنی بارداری:</strong> هر دو داروی اندانسترون و متوکلوپرامید جزو <strong class="em">دسته b (Category B)</strong> در بارداری هستند. با این حال، <strong class="em3">اندانسترون از متوکلوپرامید بسیار safe تر و کم‌عارضه‌تر است.</strong>
+      </div>
+    </div>
+
+    <div class="mini-card mc-blue">
+      <h5>📋 پروتکل گام‌به‌گام درمان تهوع در بارداری:</h5>
+      <div class="kv-row">
+        <span class="kv-key">مرحله اول:</span>
+        <span class="kv-value">استفاده از آمپول و مایعات حاوی ویتامین B6.</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-key">مرحله دوم:</span>
+        <span class="kv-value">در صورت عدم کنترل علائم، تجویز داروی اندانسترون (Ondansetron).</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-key">مراحل بعدی:</span>
+        <span class="kv-value">استفاده از متوکلوپرامید و سایر گزینه‌های درمانی تحت نظر پزشک.</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= SECTION 2: ANTIDIARRHEALS ================= -->
+  <div class="section-header sh-purple">
+    <div class="icon">💊</div>
+    بخش دوم: داروهای ضد اسهال (Antidiarrheal Drugs)
+  </div>
+
+  <div class="subsection sub-purple">
+    <h4>ضرورت تشخیص علت اسهال قبل از درمان</h4>
+    <p>اسهال یک مکانیسم دفاعی بدن برای دفع پاتوژن‌ها و سموم از دستگاه گوارش است. بنابراین، رویکرد درمانی باید بسیار هوشمندانه باشد.</p>
+    
+    <div class="infobox ib-red">
+      <span class="ib-icon">🚨</span>
+      <div>
+        <strong>ممنوعیت جدی بالینی:</strong> در مرحله اول درمان اسهال، بسیار حیاتی و مهم است که منشأ اسهال مشخص شود؛ در غیر این صورت تجویز کورکورانه داروهای ضد اسهال ممنوع است!
+      </div>
+    </div>
+
+    <p>ما مجاز به تجویز داروهای ضد اسهال قوی فقط برای اسهال‌های بسیار شدید که امکان تهدید حیات بیمار در آن‌ها وجود دارد هستیم. در غیر این صورت، بهتر است اسهال را به گونه‌ای مدیریت کنیم که بیمار دفع داشته باشد اما با رساندن آب، الکترولیت‌ها و مایعات به بیمار، به او فرصت دهیم تا خود اسهال بهبود یابد (به جای آنکه صرفاً با دارو شکم مریض را سفت کنیم).</p>
+  </div>
+
+  <div class="subsection sub-purple">
+    <h4>۱. محلول‌های بازسازی ذخایر آب بدن (ORS)</h4>
+    <p>محلول <strong class="em2">ORS (Oral Rehydration Solutions)</strong> اولین و حیاتی‌ترین خط درمانی در کنترل کم‌آبی ناشی از اسهال است.</p>
+    
+    <div class="mini-card mc-green">
+      <h5>🧬 ترکیبات تشکیل‌دهنده پودر ORS:</h5>
+      <p>این ترکیب تعادلی از آب و املاح است که شامل موارد زیر می‌باشد:</p>
+      <ul class="list-styled green">
+        <li><span class="li-content">الکترولیت‌های ضروری از جمله <strong>سدیم و پتاسیم</strong></span></li>
+        <li><span class="li-content"><strong>سدیم بی‌کربنات و سدیم سیترات</strong> (جهت اصلاح اسیدوز احتمالی)</span></li>
+        <li><span class="li-content">آب و کربوهیدرات‌هایی نظیر <strong>قند (گلوکز)</strong> جهت تسهیل انتقال سدیم از دیواره روده</span></li>
+      </ul>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>گروه سنی</th>
+            <th>نکات کلیدی پایش و تجویز ORS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>اطفال و نوزادان</strong></td>
+            <td>
+              ۱. آب مصرفی برای حل کردن پودر در اطفال حتماً باید <strong>آب جوشیده سرد شده</strong> باشد تا کاملاً ضدعفونی باشد.<br/>
+              ۲. به دلیل التهاب روده، جذب مختل است؛ بنابراین نوزاد نباید ORS را سر بکشد. مادر باید محلول را <strong>قاشق قاشق و با فواصل زمانی کوتاه</strong> به نوزاد بخوراند.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>بزرگسالان</strong></td>
+            <td>مهم‌ترین نکته پایش، بررسی <strong>تحمل گوارشی بیمار</strong> است. اگر مریض تهوع و استفراغ شدید همراه با اسهال داشته باشد، تجویز ORS خوراکی بی‌فایده بوده و باید مستقیماً فاز مایع‌درمانی وریدی (IV) شروع شود.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2">
+      <div class="mini-card mc-orange">
+        <h5>📉 عوارض کاهش الکترولیت در بزرگسالان:</h5>
+        <p>کاهش شدید آب و املاح در بزرگسالان عمدتاً به صورت بی‌حالی، ضعف شدید عضلانی و افت فشار خون خود را نشان می‌دهد.</p>
+      </div>
+      <div class="mini-card mc-red">
+        <h5>⚡ عوارض کاهش الکترولیت در کودکان (بسیار خطرناک):</h5>
+        <p>کمبود شدید الکترولیت‌ها در اطفال می‌تواند مستقیماً منجر به <strong>تشنج</strong>، آسیب‌های مغزی و عوارض جبران‌ناپذیر گردد.</p>
+      </div>
+    </div>
+
+    <div class="infobox ib-blue">
+      <span class="ib-icon">💉</span>
+      <div>
+        <strong>نکته بالینی تزریق وریدی:</strong> در اطفال، اگر مایع‌درمانی به صورت وریدی انجام می‌شود، به منظور پیشگیری از ابتلای کودک به <strong>هیپوکالمی (Hypokalemia)</strong>، حتماً باید مقدار مشخصی داروی <strong class="em2">KCl (پتاسیم کلراید)</strong> به سرم تزریقی افزوده شود.
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection sub-purple">
+    <h4>۲. داروهای ضد اسهال شبه‌افیونی (Opioid-like)</h4>
+    <p>این داروها با تأثیر بر گیرنده‌های مو (μ) اپیوئیدی در دیواره روده، حرکات کرمی شکل (Peristalsis) روده را به شدت کاهش می‌دهند.</p>
+    
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>نام دارو</th>
+            <th>مکانیسم و ویژگی ساختاری</th>
+            <th>پتانسیل سوء مصرف و عوارض</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>دیفن‌وکسیلات (Diphenoxylate)</strong></td>
+            <td>به میزان بسیار کمی از سد خونی-مغزی (BBB) عبور می‌کند، اما در دوزهای بالا اثرات مورفینی ایجاد می‌کند. برای کاهش احتمال سوء مصرف، قرص آن با مقادیر کمی <strong>آتروپین (Atropine)</strong> ترکیب شده است که به عنوان آنتی‌کولینرژیک، حرکات روده را بیشتر کاهش می‌دهد.</td>
+            <td>دارای پتانسیل سوء مصرف است و معتادان در صورت عدم دسترسی به مواد مخدر ممکن است به آن روی آورند. آتروپین همراه آن عوارض ناخوشایندی مانند خشکی دهان در دوز بالا ایجاد می‌کند.</td>
+          </tr>
+          <tr>
+            <td><strong>لوپرامید (Loperamide)</strong></td>
+            <td>این دارو نیز شبه‌افیونی است اما به سختی و در مقادیر ناچیز از سد خونی-مغزی (BBB) عبور می‌کند.</td>
+            <td>اثرات روی سیستم عصبی مرکزی (CNS) بسیار ناچیز است، پتانسیل سوء مصرف بسیار کمتری دارد و نسبت به دیفن‌وکسیلات داروی safe تری محسوب می‌شود.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="danger-box infobox ib-red">
+      <span class="ib-icon">🛑</span>
+      <div>
+        <strong>منع مصرف مطلق و حیاتی:</strong> داروهای دیفن‌وکسیلات و لوپرامید را نباید به همه افراد اسهالی تجویز کرد. به عنوان مثال، در افرادی که دچار <strong>اسهال‌های باکتریایی تهاجمی (مانند شیگلوز یا Shigella)</strong> یا اسهال‌های انگلی (مانند ژیاردیا) هستند، تجویز این داروها مطلقاً ممنوع است. کاهش حرکات روده باعث حبس باکتری‌ها و سموم در روده شده و مانع از دفع طبیعی آن‌ها می‌شود که این امر می‌تواند منجر به کولیت توکسیک و سپسیس گردد. این داروها معمولاً در اسهال‌های شدید ویروسی استفاده می‌شوند.
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection sub-purple">
+    <h4>۳. سایر داروهای ضد اسهال</h4>
+    <p>بر اساس نیاز بیمار و عامل ایجادکننده، داروهای زیر نیز در کنترل اسهال جایگاه ویژه‌ای دارند:</p>
+    
+    <ul class="list-styled teal">
+      <li><span class="li-content"><strong>داروی بیسموت (Bismuth Subsalicylate):</strong> این دارو خواص ضد باکتری، ضد التهاب و ترشحی دارد. البته مصرف آن چندان در کشور ما برای اسهال‌های ساده رایج نیست، اما در رژیم‌های درمانی H. pylori استفاده می‌شود.</span></li>
+      <li><span class="li-content"><strong>پروبیوتیک‌ها (Probiotics):</strong> فرآورده‌های حاوی باکتری‌های مفید (مانند لاکتوباسیلوس) که فلور طبیعی روده را بازسازی کرده و به ویژه در اسهال‌های ناشی از مصرف آنتی‌بیوتیک بسیار مؤثرند.</span></li>
+      <li><span class="li-content"><strong>داروهای متصل‌شونده به اسیدهای صفراوی (Cholestyramine / Colestipol):</strong> در بیماران مبتلا به بیماری کرون (Crohn's Disease) که بخشی از روده خود را جراحی کرده‌اند، جذب نمک‌های صفراوی دچار مشکل شده و حضور این نمک‌ها در لومن روده باعث ایجاد اسهال ترشحی شدید می‌شود. در این موارد، از داروهای <strong class="em2">کلستیرامین (Cholestyramine)</strong> یا <strong class="em2">کلستیپول (Colestipol)</strong> جهت اتصال به اسیدهای صفراوی و مهار اثر اسهال‌آور آن‌ها استفاده می‌شود.</span></li>
+    </ul>
+  </div>
+
+
+  <!-- ================= SECTION 3: CONSTIPATION & LAXATIVES ================= -->
+  <div class="section-header sh-green">
+    <div class="icon">💩</div>
+    بخش سوم: یبوست (Constipation) و داروهای ملین
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>تعریف بالینی و سیکل معیوب یبوست</h4>
+    <p>در تعریف پزشکی، به شخصی مبتلا به یبوست گفته می‌شود که روده او تا ۳ روز کار نکند. یبوست دو الگوی (Pattern) اصلی دارد:</p>
+    
+    <div class="grid2">
+      <div class="mini-card mc-blue">
+        <h5>الگوی اول یبوست:</h5>
+        <p>کسانی که دیر به دیر شکمشان کار می‌کند (کاهش فرکانس دفع).</p>
+      </div>
+      <div class="mini-card mc-orange">
+        <h5>الگوی دوم یبوست:</h5>
+        <p>کسانی که دفعات دفع طبیعی دارند اما مدفوع آن‌ها بسیار سفت و خشک است و در هر دو حالت، بیمار حین دفع دچار زجر و اذیت شدید می‌شود.</p>
+      </div>
+    </div>
+
+    <div class="infobox ib-yellow">
+      <span class="ib-icon">🔄</span>
+      <div>
+        <strong>سیکل معیوب فیزیولوژیک:</strong> خود یبوست می‌تواند یک چرخه مخرب ایجاد کند؛ تجمع طولانی‌مدت مدفوع در رکتوم باعث گشاد شدن کولون (Megacolon ثانویه) شده، حجم بیشتری از مدفوع در راست‌روده مانده و در نتیجه آب‌گیری و بازجذب آب بیشتری از مدفوع صورت می‌گیرد که این امر یبوست را به شدت تشدید می‌کند.
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>لیست داروهای القاکننده یبوست (یبوست دارویی)</h4>
+    <p>قبل از شروع درمان، پایش داروهای مصرفی بیمار بسیار مهم است، زیرا بسیاری از داروها عامل اصلی یبوست هستند:</p>
+    
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>دسته دارویی</th>
+            <th>مثال‌های بارز دارویی</th>
+            <th>علت فیزیولوژیک ایجاد یبوست</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>آنتی‌اسیدهای حاوی آلومینیوم</strong></td>
+            <td>شربت آلومینیوم ام‌جی‌اس (Aluminum hydroxide)</td>
+            <td>یون‌های آلومینیوم انقباضات عضلات صاف روده را مهار می‌کنند.</td>
+          </tr>
+          <tr>
+            <td><strong>آنتی‌کولینرژیک‌ها</strong></td>
+            <td>آتروپین (Atropine)، هیوسین (Hyoscine)</td>
+            <td>بلوک گیرنده‌های موسکارینی و کاهش شدید حرکات دستگاه گوارش.</td>
+          </tr>
+          <tr>
+            <td><strong>ضد افسردگی‌های سه‌حلقه‌ای</strong></td>
+            <td>آمی‌تریپتیلین (Amitriptyline)</td>
+            <td>دارای خواص قوی آنتی‌کولینرژیک جانبی هستند.</td>
+          </tr>
+          <tr>
+            <td><strong>داروهای قلبی و فشار خون</strong></td>
+            <td>مسدودکننده‌های کانال کلسیم مانند وراپامیل (Verapamil)، کاپتوپریل (Captopril)</td>
+            <td>مهار ورود کلسیم به سلول‌های عضلانی صاف روده و کاهش حرکات دودی.</td>
+          </tr>
+          <tr>
+            <td><strong>داروهای آرام‌بخش و اعصاب</strong></td>
+            <td>بنزودیازپین‌ها (جهت خواب یا استرس)، داروهای ضد جنون (Antipsychotics)</td>
+            <td>کاهش کلی فعالیت‌های سیستم عصبی و گوارشی (اکثر آرام‌بخش‌ها محرک یبوست هستند).</td>
+          </tr>
+          <tr>
+            <td><strong>داروهای گوارشی مهارکننده اسید</strong></td>
+            <td>فاموتیدین (Famotidine)، پنتوپرازول (Pantoprazole)، امپرازول (Omeprazole)</td>
+            <td>تغییر اسیدیته معده و تأثیر غیرمستقیم بر حرکات کولون.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="infobox ib-teal">
+      <span class="ib-icon">🔍</span>
+      <div>
+        <strong>نکته مهم تشخیصی:</strong> در مواجهه با بیمار مبتلا به یبوست، در گام اول باید علل ساختاری نظیر انسداد روده، تومورها، مگاکولون و بیماری‌های انسدادی بررسی و رد شوند و سپس درمان دارویی آغاز گردد.
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>اصول درمان غیردارویی و ملین‌های حجم‌دهنده (Bulk-forming)</h4>
+    <p>برای بهترین نتیجه در درمان یبوست و جهت جلوگیری از عادت کردن روده بیمار به ملین‌ها، ابتدا باید ۳ اقدام غیردارویی انجام شود:</p>
+    <ol class="list-styled green">
+      <li><span class="li-content">مصرف مایعات بسیار زیاد</span></li>
+      <li><span class="li-content">افزایش مصرف فیبرهای رژیمی</span></li>
+      <li><span class="li-content">تحریک حرکات روده از طریق افزایش فعالیت بدنی و پیاده‌روی</span></li>
+    </ol>
+
+    <div class="mini-card mc-green">
+      <h5>🌾 پودر پسلیوم (Psyllium Powder):</h5>
+      <p>مهم‌ترین ساشه حجم‌دهنده، پودر پسلیوم است که از پوست اسفرزه گرفته می‌شود. این دارو در آب حجم می‌گیرد و مکانیسم آن شبه‌کلوئیدی است که با افزایش حجم مدفوع، روده را تحریک به حرکت می‌کند.</p>
+      
+      <div class="danger-box infobox ib-red" style="margin-top:10px;">
+        <span class="ib-icon">⚠️</span>
+        <div>
+          <strong>نکته حیاتی مصرف پسلیوم:</strong> پودر پسلیوم حتماً باید حدود ۲۰ تا ۳۰ دقیقه در آب بماند تا کاملاً لعاب انداخته و حجم بگیرد و سپس با مقدار زیادی آب میل شود. اگر این دارو بدون آب کافی یا قبل از حجم‌گیری مصرف شود، خود می‌تواند عامل ایجاد <strong class="em">انسداد مری و روده</strong> گردد. امروزه فرم‌های طعم‌دار این دارو در بازار دارویی عرضه می‌شود.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>نرم‌کننده‌های مدفوع (Stool Softeners) و پیشگیری از کاهش جذب ویتامین‌ها</h4>
+    <p>این داروها کشش سطحی مدفوع را کاهش داده و اجازه می‌دهند آب و چربی به درون توده مدفوع نفوذ کنند.</p>
+    
+    <div class="infobox ib-yellow">
+      <span class="ib-icon">💊</span>
+      <div>
+        <strong>هشدار مصرف طولانی‌مدت:</strong> در صورت مصرف طولانی‌مدت ملین‌های نرم‌کننده چرب (مانند روغن‌های معدنی یا دکوزات)، جذب ویتامین‌های محلول در چربی (ویتامین‌های A، D، E و K) کاهش می‌یابد. در این شرایط می‌توان با تزریق وریدی/عضلانی این ویتامین‌ها مشکل را مرتفع ساخت. نمونه بارز این رده، <strong>شیاف گلیسیرین (Glycerin Suppository)</strong> و روغن‌های معدنی هستند.
+      </div>
+    </div>
+
+    <div class="danger-box infobox ib-red">
+      <span class="ib-icon">🚨</span>
+      <div>
+        <strong>اشتباه بسیار رایج بالینی:</strong> یک اشتباه بسیار رایج در درمان بیمارانی که چندین روز است دفع نداشته‌اند، تجویز داروهای محرک حرکت روده است. از آنجا که این مدفوع در رکتوم باقی مانده و کاملاً فشرده و سنگ مانند شده است، به هیچ عنوان با افزایش حرکات روده خارج نمی‌شود و تحریک بیش از حد روده تنها باعث درد شدید شکمی و احتمال پارگی روده می‌گردد! در این موارد حتماً باید ابتدا از شیاف‌های نرم‌کننده نظیر <strong>شیاف گلیسیرین</strong> جهت نرم کردن سدِ مدفوعی استفاده کرد که مصرف آن هیچ مانع بالینی ندارد.
+      </div>
+    </div>
+
+    <p>در قدیم به عنوان جایگزین شیاف از صابون استفاده می‌شده است. اگر روش‌های فوق جواب ندهد، چاره‌ای جز <strong>تنقیه (Enema)</strong> وجود ندارد که در قدیم از مایع دستشویی به همراه سوند رکتال استفاده می‌شد، اما امروزه کیت‌های انمای بسیار راحت‌تر و استانداردتری موجود است. در نهایت اگر هیچ‌کدام از این روش‌ها پاسخ ندهد، بیمار کاندید جراحی اورژانسی خواهد بود.</p>
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>ملین‌های اسمزی (Osmotic Laxatives)</h4>
+    <p>این کلاس دارویی با مهار جذب و کشیدن آب به درون لومن روده بر اساس شیب اسمزی کار می‌کند و در یبوست‌های حاد کاربرد فراوان دارد. اولین داروی این رده <strong class="em2">هیدروکسی منیزیم (شربت شیر منیزیم یا Milk of Magnesia)</strong> است که جزو ملین‌های متعادل بوده و معمولاً باعث اسهال شدید نمی‌شود.</p>
+    
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>نام دارو</th>
+            <th>مکانیسم عملکرد</th>
+            <th>نکات بالینی و موارد مصرف خاص</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>شیر منیزیم (Magnesium Hydroxide)</strong></td>
+            <td>اثر اسمزی قوی جهت کشیدن آب به روده.</td>
+            <td>باید در افراد مبتلا به <strong>نارسایی کلیه</strong> با احتیاط فراوان تجویز شود زیرا خطر تجمع یون منیزیم وجود دارد.</td>
+          </tr>
+          <tr>
+            <td><strong>لاکتولوز (Lactulose) و سوربیتول (Sorbitol)</strong></td>
+            <td>قندهای غیرقابل جذب هستند که در روده بزرگ توسط باکتری‌ها تخمیر شده، فشار اسمزی را بالا برده و مدفوع را شل می‌کنند.</td>
+            <td><strong>لاکتولوز</strong> علاوه بر یبوست، در درمان <strong>انسفالوپاتی کبدی</strong> کاربرد حیاتی دارد زیرا با اسیدی کردن لومن روده، آمونیاک (NH3) را به آمونیوم (NH4+) غیرقابل جذب تبدیل و دفع می‌کند. سوربیتول نیز به صورت ساشه موجود است.</td>
+          </tr>
+          <tr>
+            <td><strong>سرم مانیتول (Mannitol)</strong></td>
+            <td>مانیتول در ادم مغزی به صورت تزریقی استفاده می‌شود.</td>
+            <td>اگر بیمار مانیتول را به صورت <strong>آشامیدنی (خوراکی)</strong> مصرف کند، جذب نشده و به عنوان یک ملین اسمزی قوی عمل کرده و حرکات روده را به شدت افزایش می‌دهد.</td>
+          </tr>
+          <tr>
+            <td><strong>پلی‌اتیلن گلیکول (PEG)</strong></td>
+            <td>محلول شست‌وشودهنده و پاک‌کننده روده.</td>
+            <td>عمدتاً قبل از اقدامات تشخیصی نظیر <strong>کولونوسکوپی</strong> جهت تخلیه کامل روده استفاده می‌شود و تعادل الکترولیت‌های بدن را به خوبی حفظ می‌کند.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>ملین‌های محرک (Stimulant Laxatives) و فرآورده‌های نوین</h4>
+    <p>ملین‌های تحریکی با تاثیر مستقیم بر شبکه عصبی روده (Myenteric Plexus) انقباضات را القا می‌کنند. مصرف مداوم و طولانی‌مدت این گروه به شدت <strong class="em">اعتیادآور و آسیب‌رسان به سیستم عصبی روده</strong> است.</p>
+    
+    <div class="mini-card mc-purple">
+      <h5>⚡ طبقه‌بندی ملین‌های محرک:</h5>
+      <div class="kv-row">
+        <span class="kv-key">دسته اول (آنتراکینون‌ها):</span>
+        <span class="kv-value">داروهای گیاهی مانند <strong>برگ سنا (Senna)</strong>، آلوئه و گیاه کاسکارا که فرآورده تجاری معروف آن قرص <strong>سی‌لاکس (C-Lax)</strong> است. این داروها حتی با وجود منشأ گیاهی، مصرف مداومشان وابستگی شدید می‌آورد.</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-key">دسته دوم (بیزاکودیل):</span>
+        <span class="kv-value">داروی <strong>بیزاکودیل (Bisacodyl)</strong> که به صورت مستقیم سیستم عصبی روده را تحریک می‌کند.</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-key">دسته سوم (روغن کرچک / Castor Oil):</span>
+        <span class="kv-value">به شدت محرک حرکات روده بوده و اسهال سختی ایجاد می‌کند. معمولاً در زمان آماده‌سازی بیمار برای کولونوسکوپی یا جراحی روده، روغن کرچک را همراه با داروهای ضد نفخ تجویز می‌کنند.</span>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:20px;">
+      <table>
+        <thead>
+          <tr>
+            <th>نام دارو</th>
+            <th>مکانیسم اثر</th>
+            <th>موارد مصرف و ویژگی‌ها</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>لوبی‌پروستون (Lubiprostone)</strong></td>
+            <td>فعال‌کننده کانال‌های کلراید در دیواره روده.</td>
+            <td>در مواردی که سایر داروها پاسخگو نیستند، در افراد مبتلا به یبوست مزمن یا سندرم روده تحریک‌پذیر همراه با یبوست (IBS-C) استفاده می‌شود.</td>
+          </tr>
+          <tr>
+            <td><strong>متیل‌نالتروکسون (Methylnaltrexone)</strong></td>
+            <td>آنتاگونیست اختصاصی گیرنده‌های افیونی محیطی.</td>
+            <td>جهت درمان یبوست‌های شدید ناشی از مصرف درازمدت مواد مخدر یا مورفین تجویز می‌شود. متیل‌نالتروکسون <strong class="em3">از سد خونی-مغزی (BBB) عبور نمی‌کند</strong>، بنابراین بدون آنکه اثرات ضد دردی یا تسکینی مخدر را در مغز مهار کند، اثر ضد یبوستی خود را در روده اعمال می‌کند. (در گذشته برای ترک اعتیاد کاربرد داشته که امروزه به دلیل عوارض زیاد برای این منظور استفاده نمی‌شود).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div> <!-- END MAIN -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>تهیه شده توسط احمدرضا عبداللهی پور</p>
+  <p>برای دریافت فایل های بیشتر به بات تلگرامی مراجعه کنید
+                        
+<a href="https://t.me/Medical_house_bot" target="_blank" style="
+    display: inline-block;
+    padding: 5px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: Tahoma, sans-serif;
+    font-weight: bold;">
+    🤖 شروع گفتگو با بات
+</a></p>
+</div>
+
+<!-- ===== نوار شناور ابزار چند پلتفرمی ===== -->
+<div id="highlight-panel">
+  <span>🖍️ ابزار مطالعه:</span>
+  <button class="hl-btn hl-btn-yellow" onclick="applyColorHighlight('#fff59d')" title="زرد"></button>
+  <button class="hl-btn hl-btn-green" onclick="applyColorHighlight('#c8e6c9')" title="سبز"></button>
+  <button class="hl-btn hl-btn-blue" onclick="applyColorHighlight('#bbdefb')" title="آبی"></button>
+  <button class="hl-btn hl-btn-pink" onclick="applyColorHighlight('#f8bbd0')" title="صورتی"></button>
+  <button class="panel-action-btn" onclick="addNoteAtSelection()">📝 یادداشت</button>
+  <button class="panel-action-btn" onclick="viewAllNotes()">🔍 لیست یادداشت‌ها</button>
+  <button class="panel-action-btn panel-action-btn-red" onclick="clearSelectedHighlight()">❌ پاک‌کردن</button>
+  <button class="panel-action-btn" style="background:#2e7d32;" onclick="exportModifiedHTML()">📥 خروجی گرفتن از فایل</button>
+</div>
+
+<!-- پنجره مودال ثبت/ویرایش یادداشت -->
+<div class="modal-overlay" id="note-edit-modal">
+  <div class="modal-card">
+    <h4 id="modal-title">ثبت یادداشت جدید در این محل</h4>
+    <textarea class="modal-textarea" id="modal-note-input" placeholder="نکته مهم کلاسی خود را جهت مرور سریع بنویسید..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveNoteChanges()">💾 ذخیره تغییرات</button>
+      <button class="btn btn-danger" id="btn-delete-note" onclick="deleteActiveNote()">❌ حذف یادداشت</button>
+      <button class="btn btn-secondary" onclick="closeNoteModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- پنجره مودال لیست همه‌ی یادداشت‌ها -->
+<div class="modal-overlay" id="all-notes-modal">
+  <div class="modal-card" style="max-height: 80%; overflow-y: auto; max-width: 600px;">
+    <h4>📋 تمام یادداشت‌های ثبت‌شده شما</h4>
+    <div id="all-notes-list" style="margin-bottom: 20px;">
+      <!-- لیست پویا به صورت خودکار پر خواهد شد -->
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeAllNotesModal()">بستن پنجره</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  const storageStateKey = "gi_pharma_session5_interactive_state";
+  let savedRange = null; 
+  let activeMarker = null;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadPageState();
+  });
+
+  function savePageState() {
+    const mainHTML = document.querySelector('.main').innerHTML;
+    localStorage.setItem(storageStateKey, mainHTML);
+  }
+
+  function loadPageState() {
+    const savedHTML = localStorage.getItem(storageStateKey);
+    if (savedHTML) {
+      document.querySelector('.main').innerHTML = savedHTML;
+    }
+  }
+
+  function applyColorHighlight(colorHex) {
+    const selection = window.getSelection();
+    if (!selection.rangeCount || selection.isCollapsed) {
+      alert("لطفاً ابتدا متنی از جزوه را با ماوس یا لمس طولانی انتخاب کنید.");
+      return;
+    }
+
+    const main = document.querySelector('.main');
+    const originalEditable = main.contentEditable;
+    
+    main.contentEditable = "true";
+    
+    try {
+      document.execCommand("styleWithCSS", false, true);
+      document.execCommand("backColor", false, colorHex);
+    } catch (e) {
+      console.error("خطای هایلایت:", e);
+    }
+    
+    main.contentEditable = originalEditable;
+    selection.removeAllRanges();
+    savePageState();
+  }
+
+  function clearSelectedHighlight() {
+    applyColorHighlight('transparent');
+  }
+
+  function addNoteAtSelection() {
+    const selection = window.getSelection();
+    if (!selection.rangeCount || selection.isCollapsed) {
+      alert("لطفاً ابتدا بخشی از متن را با کشیدن انگشت یا ماوس انتخاب کنید تا یادداشت به آنجا متصل شود.");
+      return;
+    }
+
+    savedRange = selection.getRangeAt(0).cloneRange();
+    
+    activeMarker = null; 
+    document.getElementById("modal-title").innerText = "ثبت یادداشت جدید در این محل";
+    document.getElementById("modal-note-input").value = "";
+    document.getElementById("btn-delete-note").style.display = "none";
+    document.getElementById("note-edit-modal").style.display = "flex";
+  }
+
+  function saveNoteChanges() {
+    const text = document.getElementById("modal-note-input").value.trim();
+    if (!text) {
+      alert("لطفاً متن یادداشت را وارد کنید.");
+      return;
+    }
+
+    if (activeMarker === null) {
+      if (savedRange) {
+        const marker = document.createElement("span");
+        marker.className = "note-marker";
+        marker.setAttribute("data-note", text);
+        marker.innerHTML = `📝<span class="note-tooltip">${escapeHTML(text)}</span>`;
+        marker.contentEditable = "false";
+        
+        try {
+          savedRange.collapse(false);
+          savedRange.insertNode(marker);
+        } catch (e) {
+          console.error("Error inserting marker:", e);
+          alert("امکان درج یادداشت در این بخش به دلیل تداخل تگ‌ها وجود ندارد. لطفا متن ساده‌تری را انتخاب کنید.");
+        }
+        savedRange = null;
+      } else {
+        alert("محدوده متن انتخاب شده معتبر نیست. لطفاً مجدداً متن را انتخاب کنید.");
+        return;
+      }
+    } else {
+      activeMarker.setAttribute("data-note", text);
+      activeMarker.innerHTML = `📝<span class="note-tooltip">${escapeHTML(text)}</span>`;
+    }
+
+    closeNoteModal();
+    savePageState();
+  }
+
+  function deleteActiveNote() {
+    if (activeMarker && confirm("آیا مایل به حذف این یادداشت هستید؟")) {
+      activeMarker.remove();
+      closeNoteModal();
+      savePageState();
+    }
+  }
+
+  function closeNoteModal() {
+    document.getElementById("note-edit-modal").style.display = "none";
+    activeMarker = null;
+    savedRange = null;
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("note-marker")) {
+      activeMarker = e.target;
+      const savedText = activeMarker.getAttribute("data-note") || "";
+      document.getElementById("modal-title").innerText = "مشاهده و ویرایش یادداشت";
+      document.getElementById("modal-note-input").value = savedText;
+      document.getElementById("btn-delete-note").style.display = "inline-block";
+      document.getElementById("note-edit-modal").style.display = "flex";
+    }
+  });
+
+  function viewAllNotes() {
+    const markers = document.querySelectorAll(".note-marker");
+    const listContainer = document.getElementById("all-notes-list");
+    listContainer.innerHTML = "";
+
+    if (markers.length === 0) {
+      listContainer.innerHTML = '<p style="text-align:center; color:var(--muted); font-size:14px; padding:20px 0;">هیچ یادداشتی در کل متن ثبت نشده است.</p>';
+      document.getElementById("all-notes-modal").style.display = "flex";
+      return;
+    }
+
+    markers.forEach((marker, index) => {
+      const noteText = marker.getAttribute("data-note") || "";
+      const context = marker.previousSibling ? marker.previousSibling.textContent.slice(-35) : "...";
+      
+      const card = document.createElement("div");
+      card.className = "mini-card mc-blue";
+      card.style.marginBottom = "12px";
+      card.innerHTML = `
+        <div style="font-size:11px; color:var(--muted); margin-bottom:5px;">یادداشت شماره ${index + 1} (متن مجاور: "...${escapeHTML(context)}")</div>
+        <div style="font-weight:bold; font-size:14px; line-height:1.6; white-space:pre-wrap; color:var(--text);">${escapeHTML(noteText)}</div>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button onclick="scrollToMarker(${index})" class="tag tag-blue" style="border:none; cursor:pointer; padding:4px 10px;">🔍 پرش به محل یادداشت</button>
+          <button onclick="deleteMarkerFromList(${index})" class="tag tag-red" style="border:none; cursor:pointer; padding:4px 10px;">❌ حذف</button>
+        </div>
+      `;
+      listContainer.appendChild(card);
+    });
+
+    document.getElementById("all-notes-modal").style.display = "flex";
+  }
+
+  window.scrollToMarker = function(index) {
+    const markers = document.querySelectorAll(".note-marker");
+    if (markers[index]) {
+      closeAllNotesModal();
+      markers[index].scrollIntoView({ behavior: "smooth", block: "center" });
+      
+      const originalBg = markers[index].style.backgroundColor;
+      markers[index].style.backgroundColor = "#ff5252";
+      markers[index].style.transform = "scale(1.4)";
+      
+      setTimeout(() => {
+        markers[index].style.backgroundColor = originalBg;
+        markers[index].style.transform = "scale(1)";
+      }, 1500);
+    }
+  };
+
+  window.deleteMarkerFromList = function(index) {
+    if (confirm("آیا مایل به حذف این یادداشت هستید؟")) {
+      const markers = document.querySelectorAll(".note-marker");
+      if (markers[index]) {
+        markers[index].remove();
+        savePageState();
+        viewAllNotes(); 
+      }
+    }
+  };
+
+  function exportModifiedHTML() {
+    const docClone = document.cloneNode(true);
+    const currentMainHTML = document.querySelector('.main').innerHTML;
+    docClone.querySelector('.main').innerHTML = currentMainHTML;
+    
+    const htmlString = '<!DOCTYPE html>\n' + docClone.documentElement.outerHTML;
+    
+    const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "pharmacology_session5_interactive_output.html";
+    link.click();
+  }
+
+  function closeAllNotesModal() {
+    document.getElementById("all-notes-modal").style.display = "none";
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, 
+      tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag] || tag)
+    );
+  }
+</script>
+
+</body>
+</html>
